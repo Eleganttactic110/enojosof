@@ -173,6 +173,12 @@
   .hidden{display:none !important}
   .sent{color:#3f9b74;font-weight:700}
 
+  .back{
+    position:absolute;top:14px;left:14px;z-index:5;width:44px;height:44px;border-radius:50%;
+    border:none;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;
+    box-shadow:0 4px 0 #f0dcd2;transition:transform .12s, box-shadow .12s, opacity .3s;
+  }
+  .back:active{transform:translateY(3px);box-shadow:0 1px 0 #f0dcd2}
   #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 
   @media (max-height:700px){
@@ -190,6 +196,9 @@
 <canvas id="confetti"></canvas>
 
 <main class="card">
+  <button id="back" class="back hidden" aria-label="Volver">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
   <!-- Personaje -->
   <div class="buddy-wrap">
     <svg id="buddy" viewBox="0 0 200 200" aria-hidden="true">
@@ -337,7 +346,7 @@ const OPCIONES = {
     titulo: "Entendido. Esto es serio.",
     sub: "Dime qué necesitas. Elige una o varias.",
     items: [
-      ["🕊️", "Darte espacio y esperar a que tú me hables"],
+      ["🌳", "Ir a caminar al parque y conversar de lo que quieras"],
       ["💬", "Una disculpa sincera, sin excusas"],
       ["🗺️", "Tú eliges el plan y yo invito"],
       ["👂", "Escucharte todo lo que necesites"],
@@ -364,9 +373,14 @@ function enviar(asunto, extra = {}) {
   }).then((r) => r.ok).catch(() => false);
 }
 
-function ir(id) {
+const historial = [];
+const ANIMO_PANTALLA = { "s-intro": 0, "s-ask": 5, "s-happy": 5, "s-level": 1.5, "s-options": 2, "s-end": 4 };
+function ir(id, volviendo = false) {
+  const actual = document.querySelector(".screen.active");
+  if (!volviendo && actual && actual.id !== id) historial.push(actual.id);
   document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
   $(id).classList.add("active");
+  $("back").classList.toggle("hidden", historial.length === 0);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -396,6 +410,16 @@ function saltar(clase = "bounce") {
 }
 animo(0);
 if (CONFIG.avisarAlAbrir) enviar("👀 Sofía abrió la página");
+
+$("back").addEventListener("click", () => {
+  const prev = historial.pop();
+  if (!prev) return;
+  ir(prev, true);
+  if (prev === "s-acro") animo(0.5 + abiertas.size * 0.9);
+  else if (prev === "s-level") pintarNivel();
+  else animo(ANIMO_PANTALLA[prev] ?? 3);
+  saltar();
+});
 
 /* ---------- 1. Inicio: el botón "No" se escapa ---------- */
 let escapes = 0;
