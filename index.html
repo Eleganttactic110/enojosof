@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff1e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="Sofía, esto es para ti">
+<meta property="og:description" content="Tócalo. Solo toma un minuto.">
+<title>Para Sofía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff1e8;
+    --bg2:#ffe3d6;
+    --ink:#3b2a2a;
+    --soft:#7a5f5c;
+    --coral:#ff6f61;
+    --coral-dark:#e85a4d;
+    --peach:#ffb59e;
+    --mint:#7fd1ae;
+    --sun:#ffd36e;
+    --card:#ffffffcc;
+    --radius:24px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:"Nunito",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 15% 10%, #ffd9c7 0, transparent 40%),
+      radial-gradient(circle at 90% 85%, #ffe9b8 0, transparent 45%),
+      radial-gradient(circle at 85% 15%, #d9f2e6 0, transparent 35%),
+      var(--bg);
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    touch-action:manipulation;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .card{
+    width:100%;
+    max-width:520px;
+    background:var(--card);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-radius:32px;
+    box-shadow:0 20px 50px -20px rgba(160,80,60,.35), 0 2px 0 rgba(255,255,255,.8) inset;
+    padding:22px 22px 28px;
+    position:relative;
+  }
+  /* ---------- Personaje ---------- */
+  .buddy-wrap{display:flex;justify-content:center;margin-top:-4px}
+  #buddy{width:150px;height:150px;overflow:visible;transition:transform .4s}
+  #buddy.bounce{animation:bounce .6s}
+  #buddy.shake{animation:shake .5s}
+  .steam{transition:opacity .6s}
+  .steam path{animation:steam 1.6s ease-in-out infinite}
+  .steam path:nth-child(2){animation-delay:.5s}
+  @keyframes steam{0%{transform:translateY(6px);opacity:0}40%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+  @keyframes bounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}60%{transform:translateY(0)}80%{transform:translateY(-5px)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  #face, #brow-l, #brow-r, #mouth, #blush-l, #blush-r{transition:all .6s ease}
+
+  /* ---------- Pantallas ---------- */
+  .screen{display:none;flex-direction:column;align-items:center;text-align:center;gap:14px}
+  .screen.active{display:flex;animation:enter .55s cubic-bezier(.2,.8,.2,1)}
+  @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  h1,h2{font-family:"Fredoka",sans-serif;font-weight:700;line-height:1.15;letter-spacing:.2px}
+  h1{font-size:clamp(28px,7.5vw,38px)}
+  h2{font-size:clamp(22px,6vw,28px)}
+  p.lead{font-size:17px;color:var(--soft);line-height:1.45;max-width:400px}
+  .small{font-size:13px;color:var(--soft);opacity:.85}
+
+  /* ---------- Botones ---------- */
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;min-height:64px;width:100%;margin-top:6px}
+  .btn{
+    font-family:"Fredoka",sans-serif;font-weight:600;font-size:19px;
+    border:none;border-radius:999px;padding:14px 30px;cursor:pointer;
+    color:#fff;background:var(--coral);
+    box-shadow:0 5px 0 var(--coral-dark);
+    transition:transform .12s, box-shadow .12s, background .2s, opacity .3s;
+    min-width:110px;user-select:none;-webkit-user-select:none;
+  }
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--coral-dark)}
+  .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 #e9d6cc}
+  .btn.ghost:active{box-shadow:0 1px 0 #e9d6cc}
+  .btn.mint{background:var(--mint);box-shadow:0 5px 0 #5fb08f}
+  .btn:disabled{opacity:.45;pointer-events:none}
+  #btn-no{transition:transform .35s cubic-bezier(.3,1.6,.5,1), background .2s}
+
+  /* ---------- Acróstico ---------- */
+  .acro{display:flex;flex-direction:column;gap:10px;width:100%}
+  .row{
+    display:flex;align-items:flex-start;gap:14px;text-align:left;
+    background:#fff;border-radius:20px;padding:10px 14px;border:none;cursor:pointer;
+    box-shadow:0 4px 0 #f0dcd2;font:inherit;color:inherit;width:100%;
+    transition:transform .15s, box-shadow .15s, background .3s;
+  }
+  .row:active{transform:translateY(3px);box-shadow:0 1px 0 #f0dcd2}
+  .row .L{
+    font-family:"Fredoka",sans-serif;font-weight:700;font-size:34px;line-height:1;
+    width:52px;height:52px;flex:0 0 52px;border-radius:16px;display:grid;place-items:center;
+    background:var(--bg2);color:var(--coral);transition:all .35s;
+  }
+  .row .txt{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:52px}
+  .row .hint{font-size:14px;color:var(--soft);opacity:.7}
+  .row .phrase{font-size:16px;line-height:1.4;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s ease, opacity .6s ease .1s}
+  .row.open{background:#fffaf6}
+  .row.open .L{background:var(--coral);color:#fff;transform:rotate(-6deg)}
+  .row.open .hint{display:none}
+  .row.open .phrase{max-height:160px;opacity:1}
+  .progress{display:flex;gap:8px;justify-content:center}
+  .progress i{width:10px;height:10px;border-radius:50%;background:#f0d6ca;transition:background .3s, transform .3s}
+  .progress i.on{background:var(--coral);transform:scale(1.2)}
+  #smiley{
+    display:none;font-size:56px;line-height:1;width:96px;height:96px;border-radius:50%;
+    border:none;background:var(--sun);cursor:pointer;box-shadow:0 6px 0 #e6b84c;
+    animation:pulse 1.6s ease-in-out infinite;margin-top:4px;
+  }
+  #smiley.show{display:grid;place-items:center}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+  /* ---------- Nivel ---------- */
+  .meter{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  #lvl-emoji{font-size:64px;line-height:1;transition:transform .2s}
+  #lvl-num{font-family:"Fredoka",sans-serif;font-size:44px;font-weight:700;color:var(--coral)}
+  #lvl-label{font-size:16px;color:var(--soft);min-height:22px}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:999px;margin:14px 0 4px;
+    background:linear-gradient(90deg,var(--mint),var(--sun),var(--coral));outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:34px;height:34px;border-radius:50%;
+    background:#fff;border:4px solid var(--ink);cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.2);
+  }
+  input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--ink);cursor:pointer}
+  .scale{display:flex;justify-content:space-between;width:100%;font-size:13px;color:var(--soft)}
+
+  /* ---------- Opciones ---------- */
+  .chips{display:flex;flex-direction:column;gap:10px;width:100%}
+  .chip{
+    display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+    background:#fff;border:2px solid transparent;border-radius:18px;padding:13px 16px;cursor:pointer;
+    font:inherit;font-size:16px;color:var(--ink);box-shadow:0 4px 0 #f0dcd2;transition:all .2s;
+  }
+  .chip .e{font-size:24px}
+  .chip .check{margin-left:auto;width:24px;height:24px;border-radius:50%;border:2px solid #e2c9bd;display:grid;place-items:center;font-size:14px;color:#fff;transition:all .2s;flex:0 0 24px}
+  .chip.on{border-color:var(--coral);background:#fff6f3}
+  .chip.on .check{background:var(--coral);border-color:var(--coral)}
+  .flavors{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .flavor{
+    font:inherit;font-size:16px;font-weight:700;border:none;border-radius:999px;padding:10px 18px;cursor:pointer;
+    background:#fff;box-shadow:0 4px 0 #f0dcd2;color:var(--ink);transition:all .2s;
+  }
+  .flavor.on{background:var(--coral);color:#fff;box-shadow:0 4px 0 var(--coral-dark)}
+  textarea, input[type=text]{
+    width:100%;font:inherit;font-size:16px; /* 16px evita el zoom automático en iPhone */
+    border:2px solid #f0dcd2;border-radius:16px;padding:12px 14px;background:#fff;color:var(--ink);
+    resize:none;outline:none;transition:border-color .2s;-webkit-appearance:none;
+  }
+  textarea:focus, input[type=text]:focus{border-color:var(--coral)}
+  .summary{background:#fff;border-radius:18px;padding:14px 16px;width:100%;text-align:left;font-size:15px;line-height:1.6;box-shadow:0 4px 0 #f0dcd2}
+  .summary b{color:var(--coral)}
+  .hidden{display:none !important}
+  .sent{color:#3f9b74;font-weight:700}
+
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+  @media (max-height:700px){
+    #buddy{width:115px;height:115px}
+    .card{padding:16px 18px 22px}
+    .row .L{width:46px;height:46px;flex-basis:46px;font-size:30px}
+    .row .txt{min-height:46px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<main class="card">
+  <!-- Personaje -->
+  <div class="buddy-wrap">
+    <svg id="buddy" viewBox="0 0 200 200" aria-hidden="true">
+      <g class="steam" id="steam">
+        <path d="M45 55 q-8 -10 0 -20 q8 -10 0 -20" stroke="#c9b3ab" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M155 55 q8 -10 0 -20 q-8 -10 0 -20" stroke="#c9b3ab" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </g>
+      <ellipse cx="100" cy="188" rx="52" ry="7" fill="#000" opacity=".08"/>
+      <ellipse cx="78" cy="178" rx="14" ry="8" fill="#e0866f"/>
+      <ellipse cx="122" cy="178" rx="14" ry="8" fill="#e0866f"/>
+      <circle id="face" cx="100" cy="110" r="70" fill="#ff8a78"/>
+      <ellipse cx="78" cy="70" rx="16" ry="9" fill="#fff" opacity=".35" transform="rotate(-25 78 70)"/>
+      <line id="brow-l" x1="62" y1="86" x2="90" y2="86" stroke="#3b2a2a" stroke-width="6" stroke-linecap="round"/>
+      <line id="brow-r" x1="110" y1="86" x2="138" y2="86" stroke="#3b2a2a" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="76" cy="106" r="8" fill="#3b2a2a"/>
+      <circle cx="124" cy="106" r="8" fill="#3b2a2a"/>
+      <circle cx="79" cy="103" r="2.6" fill="#fff"/>
+      <circle cx="127" cy="103" r="2.6" fill="#fff"/>
+      <ellipse id="blush-l" cx="60" cy="128" rx="11" ry="6" fill="#ff5d73" opacity="0"/>
+      <ellipse id="blush-r" cx="140" cy="128" rx="11" ry="6" fill="#ff5d73" opacity="0"/>
+      <path id="mouth" d="M82 138 Q100 124 118 138" stroke="#3b2a2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- 1. Inicio -->
+  <section class="screen active" id="s-intro">
+    <h1>Hola, Sofía.</h1>
+    <p class="lead" id="intro-text">¿Estás enojada?</p>
+    <div class="btns" id="intro-btns">
+      <button class="btn" id="btn-si">Sí</button>
+      <button class="btn ghost" id="btn-no">No</button>
+    </div>
+  </section>
+
+  <!-- 2. Acróstico -->
+  <section class="screen" id="s-acro">
+    <h2>Lo sabía. Déjame intentar algo.</h2>
+    <p class="lead">Toca cada letra de tu nombre.</p>
+    <div class="acro" id="acro"></div>
+    <div class="progress" id="progress"></div>
+    <p class="small hidden" id="smiley-hint">Ahora toca la carita 👇</p>
+    <button id="smiley" aria-label="Continuar">😊</button>
+  </section>
+
+  <!-- 3. Pregunta -->
+  <section class="screen" id="s-ask">
+    <h2>Pregunta seria:</h2>
+    <p class="lead">¿Sigues enojada conmigo?</p>
+    <div class="btns">
+      <button class="btn" id="ask-si">Sí</button>
+      <button class="btn mint" id="ask-no">No</button>
+    </div>
+  </section>
+
+  <!-- 4a. Ya no está enojada -->
+  <section class="screen" id="s-happy">
+    <h1>¡Gracias!</h1>
+    <p class="lead">Ya te saqué una sonrisa. Te debo un helado 🍦</p>
+    <p class="lead" style="font-size:16px">Para que no se me olvide, ¿de qué sabor?</p>
+    <div class="flavors" id="flavors"></div>
+    <input type="text" id="flavor-other" class="hidden" placeholder="¿Cuál?" maxlength="40">
+    <button class="btn" id="happy-done" disabled>Trato hecho</button>
+  </section>
+
+  <!-- 4b. Sigue enojada: nivel -->
+  <section class="screen" id="s-level">
+    <h2>Ok, me lo merezco.</h2>
+    <p class="lead">Del 1 al 10, ¿qué tan enojada estás?</p>
+    <div class="meter">
+      <div id="lvl-emoji">😐</div>
+      <div id="lvl-num">5</div>
+      <div id="lvl-label">bastante</div>
+      <input type="range" id="lvl" min="1" max="10" step="1" value="5" aria-label="Nivel de enojo">
+      <div class="scale"><span>1 · poquito</span><span>10 · muchísimo</span></div>
+    </div>
+    <button class="btn" id="lvl-done">Listo</button>
+  </section>
+
+  <!-- 5. Qué hago para alegrarte -->
+  <section class="screen" id="s-options">
+    <h2 id="opt-title">¿Qué hago para alegrarte?</h2>
+    <p class="lead" id="opt-sub">Elige una o varias.</p>
+    <div class="chips" id="chips"></div>
+    <textarea id="opt-other" rows="2" maxlength="300" placeholder="O dime tú qué hago…"></textarea>
+    <button class="btn" id="opt-done" disabled>Eso quiero</button>
+  </section>
+
+  <!-- 6. Final -->
+  <section class="screen" id="s-end">
+    <h1 id="end-title">Anotado.</h1>
+    <p class="lead" id="end-text"></p>
+    <div class="summary" id="summary"></div>
+    <textarea id="final-msg" rows="3" maxlength="500" placeholder="¿Algo más que quieras decirme? (opcional)"></textarea>
+    <button class="btn ghost" id="final-send">Enviar</button>
+    <p class="small" id="final-status"></p>
+  </section>
+</main>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN — lo único que tienes que cambiar
+   ========================================================= */
+const CONFIG = {
+  // Correo donde quieres recibir sus respuestas (vía FormSubmit.co).
+  // Cuando lo actives, FormSubmit te da un código aleatorio: pon ese código
+  // aquí en lugar del correo para que tu correo no quede visible en GitHub.
+  correo: "thony11@outlook.com",
+
+  // true = te llega un aviso cuando ella abre la página
+  avisarAlAbrir: true,
+};
+
+/* ---------- Frases del acróstico ---------- */
+const FRASES = [
+  { L: "S", t: "Sé que hoy todo pesa, pero no tienes que cargarlo sola." },
+  { L: "O", t: "Ojalá vieras lo mucho que cambias el ambiente cuando te ríes." },
+  { L: "F", t: "Fuerte eres, aunque hoy no lo sientas. Y enojarse también está permitido." },
+  { L: "I", t: "Incluso en tus peores días sigues siendo de las mejores personas que conozco." },
+  { L: "A", t: "Aquí estoy, para escucharte o para hacerte reír, lo que necesites." },
+];
+
+/* ---------- Opciones según el nivel de enojo ---------- */
+const OPCIONES = {
+  bajo: { // 1-3
+    titulo: "Eso se arregla fácil.",
+    sub: "¿Qué hago para alegrarte? Elige una o varias.",
+    items: [
+      ["🍦", "Un helado (obvio)"],
+      ["😂", "Mandarte memes hasta que te rías"],
+      ["🍫", "Un chocolate sorpresa"],
+      ["🎧", "Armarte una playlist"],
+    ],
+  },
+  medio: { // 4-6
+    titulo: "Ok, toca esforzarme.",
+    sub: "¿Qué hago para alegrarte? Elige una o varias.",
+    items: [
+      ["☕", "Un café y me cuentas qué pasó"],
+      ["🙏", "Pedirte disculpas en persona"],
+      ["👂", "Escucharte sin interrumpir"],
+      ["🍨", "Helado doble, con todo"],
+    ],
+  },
+  alto: { // 7-10
+    titulo: "Entendido. Esto es serio.",
+    sub: "Dime qué necesitas. Elige una o varias.",
+    items: [
+      ["🕊️", "Darte espacio y esperar a que tú me hables"],
+      ["💬", "Una disculpa sincera, sin excusas"],
+      ["🗺️", "Tú eliges el plan y yo invito"],
+      ["👂", "Escucharte todo lo que necesites"],
+    ],
+  },
+};
+
+const SABORES = ["🍫 Chocolate", "🍓 Fresa", "🫐 Mora", "🍦 Vainilla", "🥥 Coco", "✨ Otro"];
+
+/* =========================================================
+   Lógica
+   ========================================================= */
+const $ = (id) => document.getElementById(id);
+const datos = { abierto: new Date().toLocaleString("es-EC") };
+
+function enviar(asunto, extra = {}) {
+  if (!CONFIG.correo || CONFIG.correo.includes("TU_CORREO")) return Promise.resolve(false);
+  const payload = { _subject: asunto, _template: "table", _captcha: "false", ...datos, ...extra };
+  return fetch("https://formsubmit.co/ajax/" + CONFIG.correo, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(payload),
+    keepalive: true,
+  }).then((r) => r.ok).catch(() => false);
+}
+
+function ir(id) {
+  document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- Personaje: 0 = furiosa, 5 = feliz ---------- */
+function mix(a, b, t) {
+  const pa = a.match(/\w\w/g).map((h) => parseInt(h, 16));
+  const pb = b.match(/\w\w/g).map((h) => parseInt(h, 16));
+  return "#" + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, "0")).join("");
+}
+function animo(m) {
+  const t = Math.max(0, Math.min(5, m)) / 5;
+  const ang = 22 * (1 - t) - 6 * t; // enojada: cejas hacia adentro; feliz: levantadas
+  $("brow-l").setAttribute("transform", `rotate(${ang} 76 86)`);
+  $("brow-r").setAttribute("transform", `rotate(${-ang} 124 86)`);
+  const cy = 124 + 30 * t; // curva de la boca
+  $("mouth").setAttribute("d", `M82 138 Q100 ${cy} 118 138`);
+  $("face").setAttribute("fill", mix("ff8a78", "ffcf8f", t));
+  $("blush-l").setAttribute("opacity", (t * 0.55).toFixed(2));
+  $("blush-r").setAttribute("opacity", (t * 0.55).toFixed(2));
+  $("steam").style.opacity = Math.max(0, 1 - t * 2.5);
+}
+function saltar(clase = "bounce") {
+  const b = $("buddy");
+  b.classList.remove("bounce", "shake");
+  void b.offsetWidth;
+  b.classList.add(clase);
+}
+animo(0);
+if (CONFIG.avisarAlAbrir) enviar("👀 Sofía abrió la página");
+
+/* ---------- 1. Inicio: el botón "No" se escapa ---------- */
+let escapes = 0;
+const textosNo = ["¿Segura?", "Mmm… no te creo", "Ese botón no funciona 😅"];
+const btnNo = $("btn-no");
+
+function escapar(e) {
+  if (escapes >= 3) return;
+  e.preventDefault();
+  escapes++;
+  saltar("shake");
+  $("intro-text").textContent = textosNo[escapes - 1];
+  const caja = $("intro-btns").getBoundingClientRect();
+  const maxX = Math.min(130, caja.width / 2 - 60);
+  const x = (Math.random() * 2 - 1) * maxX;
+  const y = (Math.random() * 2 - 1) * 40;
+  btnNo.style.transform = `translate(${x}px, ${y}px) rotate(${(Math.random() * 30 - 15).toFixed(0)}deg)`;
+  if (escapes === 3) {
+    setTimeout(() => {
+      btnNo.style.transform = "";
+      btnNo.textContent = "Ok, sí 😤";
+      btnNo.className = "btn";
+    }, 450);
+  }
+}
+btnNo.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") escapar(e); });
+btnNo.addEventListener("pointerdown", escapar);
+btnNo.addEventListener("click", (e) => { if (escapes >= 3) empezar(); else e.preventDefault(); });
+$("btn-si").addEventListener("click", empezar);
+
+function empezar() {
+  datos.intento_decir_no = escapes > 0 ? `Sí (${escapes} veces)` : "No";
+  animo(0.5);
+  saltar();
+  ir("s-acro");
+}
+
+/* ---------- 2. Acróstico ---------- */
+const abiertas = new Set();
+FRASES.forEach((f, i) => {
+  const row = document.createElement("button");
+  row.className = "row";
+  row.innerHTML = `<span class="L">${f.L}</span><span class="txt"><span class="hint">Toca aquí</span><span class="phrase">${f.t}</span></span>`;
+  row.addEventListener("click", () => {
+    if (abiertas.has(i)) return;
+    abiertas.add(i);
+    row.classList.add("open");
+    $("progress").children[i].classList.add("on");
+    animo(0.5 + abiertas.size * 0.9);
+    saltar();
+    if (abiertas.size === FRASES.length) {
+      setTimeout(() => {
+        $("smiley").classList.add("show");
+        $("smiley-hint").classList.remove("hidden");
+        $("smiley").scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 700);
+    }
+  });
+  $("acro").appendChild(row);
+  $("progress").appendChild(document.createElement("i"));
+});
+$("smiley").addEventListener("click", () => { animo(5); saltar(); ir("s-ask"); });
+
+/* ---------- 3. ¿Sigues enojada? ---------- */
+$("ask-no").addEventListener("click", () => {
+  datos.sigue_enojada = "No";
+  animo(5);
+  saltar();
+  confeti();
+  ir("s-happy");
+});
+$("ask-si").addEventListener("click", () => {
+  datos.sigue_enojada = "Sí";
+  animo(1.5);
+  saltar("shake");
+  ir("s-level");
+  pintarNivel();
+});
+
+/* ---------- 4a. Sabor de helado ---------- */
+let sabor = "";
+SABORES.forEach((s) => {
+  const b = document.createElement("button");
+  b.className = "flavor";
+  b.textContent = s;
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".flavor").forEach((x) => x.classList.remove("on"));
+    b.classList.add("on");
+    sabor = s;
+    const otro = s.includes("Otro");
+    $("flavor-other").classList.toggle("hidden", !otro);
+    if (otro) $("flavor-other").focus();
+    validarSabor();
+  });
+  $("flavors").appendChild(b);
+});
+$("flavor-other").addEventListener("input", validarSabor);
+function validarSabor() {
+  const otro = sabor.includes("Otro");
+  $("happy-done").disabled = !sabor || (otro && !$("flavor-other").value.trim());
+}
+$("happy-done").addEventListener("click", () => {
+  datos.sabor_helado = sabor.includes("Otro") ? $("flavor-other").value.trim() : sabor.replace(/^\S+\s/, "");
+  $("end-title").textContent = "Trato hecho 🤝";
+  $("end-text").textContent = "Un helado, cuando tú quieras. Yo invito.";
+  $("summary").innerHTML = `<b>Ya no está enojada</b> 🎉<br>Sabor: <b>${escapar_html(datos.sabor_helado)}</b>`;
+  enviar("😊 Sofía ya no está enojada", { resultado: "Ya no está enojada" });
+  confeti();
+  ir("s-end");
+});
+
+/* ---------- 4b. Nivel de enojo ---------- */
+const EMOJIS = ["", "🙂", "🙂", "😐", "😐", "😑", "😒", "😠", "😠", "😡", "🤬"];
+const ETIQUETAS = ["", "poquito", "poquito", "algo", "algo", "bastante", "bastante", "mucho", "mucho", "muchísimo", "muchísimo"];
+function pintarNivel() {
+  const v = +$("lvl").value;
+  $("lvl-num").textContent = v;
+  $("lvl-emoji").textContent = EMOJIS[v];
+  $("lvl-label").textContent = ETIQUETAS[v];
+  $("lvl-emoji").style.transform = `scale(${1 + v * 0.03})`;
+  animo(5 - v * 0.5);
+}
+$("lvl").addEventListener("input", pintarNivel);
+$("lvl-done").addEventListener("click", () => {
+  const v = +$("lvl").value;
+  datos.nivel_enojo = v + "/10";
+  const grupo = v <= 3 ? OPCIONES.bajo : v <= 6 ? OPCIONES.medio : OPCIONES.alto;
+  $("opt-title").textContent = grupo.titulo;
+  $("opt-sub").textContent = grupo.sub;
+  $("chips").innerHTML = "";
+  grupo.items.forEach(([e, t]) => {
+    const c = document.createElement("button");
+    c.className = "chip";
+    c.dataset.v = t;
+    c.innerHTML = `<span class="e">${e}</span><span>${t}</span><span class="check">✓</span>`;
+    c.addEventListener("click", () => { c.classList.toggle("on"); validarOpc(); });
+    $("chips").appendChild(c);
+  });
+  saltar();
+  ir("s-options");
+});
+
+/* ---------- 5. Opciones ---------- */
+function elegidas() { return [...document.querySelectorAll(".chip.on")].map((c) => c.dataset.v); }
+function validarOpc() { $("opt-done").disabled = !elegidas().length && !$("opt-other").value.trim(); }
+$("opt-other").addEventListener("input", validarOpc);
+$("opt-done").addEventListener("click", () => {
+  const sel = elegidas();
+  const otra = $("opt-other").value.trim();
+  datos.quiere_que_haga = sel.join(" · ") || "—";
+  if (otra) datos.otra_idea = otra;
+  $("end-title").textContent = "Anotado.";
+  $("end-text").textContent = "Lo prometido es deuda. Siempre y cuando pueda y tú me lo permitas, voy a cumplir.";
+  let html = `Enojo: <b>${datos.nivel_enojo}</b><br>`;
+  if (sel.length) html += sel.map((s) => "✓ " + escapar_html(s)).join("<br>");
+  if (otra) html += `<br>✓ ${escapar_html(otra)}`;
+  $("summary").innerHTML = html;
+  enviar(`😠 Sofía sigue enojada (${datos.nivel_enojo})`, { resultado: "Sigue enojada" });
+  animo(4);
+  saltar();
+  confeti(60);
+  ir("s-end");
+});
+
+/* ---------- 6. Mensaje final ---------- */
+$("final-send").addEventListener("click", async () => {
+  const msg = $("final-msg").value.trim();
+  if (!msg) { $("final-msg").focus(); return; }
+  $("final-send").disabled = true;
+  $("final-status").textContent = "Enviando…";
+  const ok = await enviar("💌 Sofía te dejó un mensaje", { mensaje: msg });
+  $("final-status").innerHTML = ok || CONFIG.correo.includes("TU_CORREO")
+    ? '<span class="sent">Recibido. Gracias por decírmelo.</span>'
+    : "No se pudo enviar, pero igual escríbeme 🙂";
+  $("final-msg").disabled = true;
+});
+
+function escapar_html(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/* ---------- Confeti ---------- */
+function confeti(n = 140) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("confetti"), ctx = cv.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  ctx.scale(dpr, dpr);
+  const colores = ["#ff6f61", "#ffd36e", "#7fd1ae", "#ffb59e", "#9ec9ff"];
+  const p = Array.from({ length: n }, () => ({
+    x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * 0.5,
+    w: 6 + Math.random() * 6, h: 8 + Math.random() * 8,
+    vy: 2 + Math.random() * 3, vx: -1.5 + Math.random() * 3,
+    r: Math.random() * 6, vr: -0.2 + Math.random() * 0.4,
+    c: colores[(Math.random() * colores.length) | 0],
+  }));
+  const fin = performance.now() + 3200;
+  (function loop(t) {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    p.forEach((q) => {
+      q.x += q.vx; q.y += q.vy; q.r += q.vr;
+      ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.r);
+      ctx.fillStyle = q.c; ctx.fillRect(-q.w / 2, -q.h / 2, q.w, q.h); ctx.restore();
+    });
+    if (t < fin) requestAnimationFrame(loop); else ctx.clearRect(0, 0, innerWidth, innerHeight);
+  })(performance.now());
+}
+</script>
+</body>
+</html>
